@@ -157,8 +157,6 @@ brew "asmvik/formulae/skhd"
 brew "asmvik/formulae/yabai"
 
 # --- Casks ---
-cask "chromium"
-cask "chromium-gost"
 cask "grok-build-app"
 cask "docker-desktop"
 cask "flutter"

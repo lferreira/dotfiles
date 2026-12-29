@@ -70,7 +70,7 @@ mise -C ~/.dotfiles run update
 
 This pulls the repo, restows packages, upgrades Homebrew formulae and casks, installs mise tools, and updates Neovim plugins.
 
-New Alacritty and Cursor terminals start a login `/bin/zsh`, which loads `~/.zshenv` and Oh My Zsh from `~/.zshrc`.
+New Alacritty windows start `tmux new-session`. Cursor terminals start a login `/bin/zsh`, which loads `~/.zshenv` and Oh My Zsh from `~/.zshrc`.
 
 A daily update check runs from LaunchAgents and from the first interactive zsh of the day. It reports outdated Homebrew packages and points to `mise -C ~/.dotfiles run update`.
 

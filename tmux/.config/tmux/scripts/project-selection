@@ -16,8 +16,17 @@ if [ ! -f "$HOME/.config/tmux/projects_dirs" ]; then
   exit 1
 fi
 PROJECTS_DIRS="$(cat "$HOME/.config/tmux/projects_dirs")"
+GOPATH="${GOPATH:-$HOME/go/work}"
 
-project_folder=$(fd . --type d $( eval echo $PROJECTS_DIRS ) --max-depth 1 | fzf)
+selected=$(
+  fd . --type d $( eval echo $PROJECTS_DIRS ) --max-depth 1 \
+    | sed "s|^${GOPATH}/||" \
+    | fzf
+)
+if [[ -z "${selected}" ]]; then
+  exit 0
+fi
+project_folder="${GOPATH}/${selected}"
 session_name=$(echo "$project_folder" | awk -F "/" '{print $(NF-1)}')
 
 if ! tmux has-session -t "$session_name" 2>/dev/null; then

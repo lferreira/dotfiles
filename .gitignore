@@ -1,4 +1,7 @@
 .DS_Store
-tmux/plugins/*
-*.*/tmux/projects_dirs
+**/.DS_Store
+.tmp-brew/
+cursor-bkp/
+karabiner/.config/karabiner/automatic_backups/
+brewfile/.config/brewfile/Brewfile.lock.json
 tmux/.config/tmux/projects_dirs

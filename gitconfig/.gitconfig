@@ -92,6 +92,19 @@
 
 [includeIf "gitdir:~/.*dotfiles/"]
   path = ~/.gitconfig_personal
-
 [include]
   path = ~/.gitconfig_work
+[user]
+	email = luiz.ferreira@semrush.com
+	name = luiz.ferreira
+[init]
+	defaultBranch = main
+[url "git@gitlab.semrush.net:"]
+	insteadOf = https://gitlab.semrush.net/
+[credential]
+	helper = osxkeychain
+[url "git@gitlab.semrush.net:enterprise-solutions/platform-engineering/stages.git"]
+	insteadOf = https://gitlab.semrush.net/enterprise-solutions/platform-engineering.git
+
+[url "ssh://git@gitlab.semrush.net/"]
+        insteadOf = https://gitlab.semrush.net/

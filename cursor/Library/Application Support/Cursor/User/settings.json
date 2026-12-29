@@ -1,0 +1,17 @@
+{
+    "workbench.colorTheme": "Mermaid Dark",
+    "git.autofetch": true,
+    "go.toolsManagement.autoUpdate": true,
+    "makefile.configureOnOpen": true,
+    "window.autoDetectColorScheme": false,
+    "cursor.composer.queueMessageDefaultBehavior": "steer",
+    "git.openRepositoryInParentFolders": "never",
+    "claudeCode.preferredLocation": "panel",
+    "terminal.integrated.defaultProfile.osx": "zsh",
+    "terminal.integrated.profiles.osx": {
+        "zsh": {
+            "path": "/bin/zsh",
+            "args": ["-l"]
+        }
+    }
+}

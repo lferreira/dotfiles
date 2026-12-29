@@ -1,24 +1,15 @@
-#!/bin/bash
+#!/usr/bin/env bash
+set -euo pipefail
 
-original_dir=$(pwd)
+DOTFILES_DIR="${DOTFILES_DIR:-$HOME/.dotfiles}"
+original_dir="$(pwd)"
 
-target_dir="$HOME/.dotfiles"
+cd "$DOTFILES_DIR"
+git pull --rebase
+"$DOTFILES_DIR/scripts/stow.sh" || true
+"$DOTFILES_DIR/scripts/brew-install.sh"
+"$DOTFILES_DIR/scripts/nvim-update.sh"
+"$DOTFILES_DIR/scripts/update-check.sh" >/dev/null || true
 
-cd "$target_dir" || exit
-
-git pull --rebase  
-
-cd $HOME/.config/brewfile
-
-brew update
-brew bundle install
-
-echo "Installing Neovim plugins ..."
-nvim --headless -c 'autocmd User PackerComplete quitall' -c 'PackerSync'
-
-# return to the original directory
-cd "$original_dir" || exit
-
-source $HOME/.bash_profile
-
-
+cd "$original_dir"
+echo "Dotfiles update complete."

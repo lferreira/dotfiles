@@ -1,83 +1,48 @@
 #!/usr/bin/env bash
+set -euo pipefail
 
-. "$( pwd )/utils.exclude.sh"
+DOTFILES_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+cd "$DOTFILES_DIR"
 
-# Install brew
-which brew 1>&/dev/null
-if [ ! "$?" -eq 0 ] ; then
-	echo_with_prompt "Homebrew not installed. Attempting to install Homebrew"
-	export HOMEBREW_NO_INSTALL_FROM_API=1 && /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install.sh)"
-	if [ ! "$?" -eq 0 ] ; then
-		echo_with_prompt "Something went wrong. Exiting..." && exit 1
-	fi
+. "$DOTFILES_DIR/utils.exclude.sh"
+
+echo_with_prompt "Installing Luiz's dotfiles from $DOTFILES_DIR"
+
+if ! xcode-select -p >/dev/null 2>&1; then
+  echo_with_prompt "Installing Xcode Command Line Tools"
+  xcode-select --install || true
 fi
 
-eval "$(/opt/homebrew/bin/brew shellenv)"
+"$DOTFILES_DIR/scripts/brew-install.sh"
 
-# installing xcode
-xcode-select --install
+if ! command -v stow >/dev/null 2>&1; then
+  echo_with_prompt "GNU Stow is required. Install it with: brew install stow"
+  exit 1
+fi
 
-# stow
-cd $HOME/.dotfiles
+"$DOTFILES_DIR/scripts/stow.sh"
 
-stow zshrc
-stow alias
-stow bash_profile
-stow env-golang
-stow extras
-stow exports
-stow inputrc
-stow hushlogin
-stow gitignore_global
-stow gitconfig
-stow gitconfig_work
-stow gitconfig_personal
+if [ ! -d "$HOME/.oh-my-zsh" ]; then
+  echo_with_prompt "Installing Oh My Zsh"
+  sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)" "" --unattended
+fi
 
-stow -t ~ alacritty
-stow -t ~ brewfile
-stow -t ~ nvim
-stow -t ~ skhd
-stow -t ~ tmate
-stow -t ~ tmux
-stow -t ~ yabai
+if command -v nvim >/dev/null 2>&1; then
+  echo_with_prompt "Installing Neovim plugins"
+  "$DOTFILES_DIR/scripts/nvim-update.sh" || true
+fi
 
-echo "Running Brew ..."
+if [ -f "$HOME/Library/LaunchAgents/com.lferreira.dotfiles.update-check.plist" ]; then
+  launchctl unload "$HOME/Library/LaunchAgents/com.lferreira.dotfiles.update-check.plist" >/dev/null 2>&1 || true
+  launchctl load "$HOME/Library/LaunchAgents/com.lferreira.dotfiles.update-check.plist" >/dev/null 2>&1 || true
+fi
 
-## Switch to using brew-installed bash as default shell
-if ! fgrep -q '/usr/local/bin/bash' /etc/shells; then
-  echo '/usr/local/bin/bash' | sudo tee -a /etc/shells;
-  chsh -s /usr/local/bin/bash;
-fi;
+if command -v skhd >/dev/null 2>&1; then
+  skhd --start-service || true
+fi
 
-cd $HOME/.config/brewfile && brew update && brew bundle install
+if command -v yabai >/dev/null 2>&1; then
+  yabai --start-service || true
+fi
 
-cd "$(dirname "${BASH_SOURCE}")";
-
-# fixes backspace on Apple M1 Pro OSX 12.x
-$(brew --prefix)/opt/ncurses/bin/infocmp tmux-256color > ~/tmux-256color.info
-tic -xe tmux-256color ~/tmux-256color.info
-
-chsh -s /bin/zsh
-
-# Oh my ZSH - robbyrussel
-sh -c "$(curl -fsSL https://raw.github.com/robbyrussell/oh-my-zsh/master/tools/install.sh)"
-
-# installing gvm - golang version manager
-zsh < <(curl -s -S -L https://raw.githubusercontent.com/moovweb/gvm/master/binscripts/gvm-installer)
-
-# golang dependencies for cmp/lsp
-go install github.com/incu6us/goimports-reviser/v3@latest
-go install mvdan.cc/gofumpt@latest
-go install github.com/segmentio/golines@latest
-go install golang.org/x/tools/gopls@latest
-go install golang.org/x/tools/gopls@latest
-vim +PlugInstall +qall
-
-echo "Installing Neovim plugins ..."
-nvim --headless -c 'autocmd User PackerComplete quitall' -c 'PackerSync'
-
-# starting skhd
-skhd --start-service
-
-# starting yabai
-yabai --start-service
+echo_with_prompt "Install complete. Open a new terminal, or run: exec zsh"

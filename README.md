@@ -1,68 +1,84 @@
-[![pre-commit](https://img.shields.io/badge/pre--commit-enabled-brightgreen?logo=pre-commit)](https://github.com/pre-commit/pre-commit)
+# Luiz's dotfiles
 
-## Screenshot
+Personal macOS environment, managed with [GNU Stow](https://www.gnu.org/software/stow/) and [Homebrew Bundle](https://github.com/Homebrew/homebrew-bundle).
 
-![howitlookslike](https://github.com/lferreira/dotfiles/assets/966489/a3d631d6-8d0c-424a-969c-97c4f26190bc)
+If you want to try these settings, fork the repo first and review the files. Do not apply them blindly.
+
+## Layout
+
+Each top-level directory is a Stow package:
+
+- Shell: `zshenv`, `zshrc`, `bashrc`, `alias`, `inputrc`
+- Git: `gitconfig`, `gitconfig_personal`, `gitconfig_work`, `gitignore_global`
+- Editors and tools: `nvim`, `cursor`, `claude`, `alacritty`, `tmux`, `tmate`, `launchagents`
+- macOS: `karabiner`, `skhd`, `yabai`
+- Packages: `brewfile`
+
+Home files such as `~/.zshrc` are linked from those packages. Config under `~/.config` lives in packages like `nvim/.config/nvim`.
+
+Shell startup is zsh-first. `~/.zshenv` holds PATH and environment, `~/.zshrc` loads Oh My Zsh and aliases, and `~/.bashrc` is only a bash fallback.
+
+Cursor and Claude share the same engineering rules. Claude keeps the source docs and skills in `claude/.claude`. Cursor gets matching rules in `cursor/.cursor/rules` and skills in `cursor/.cursor/skills`. After editing the Claude copies, run `make sync/ai`.
+
+`make install` and `make stow` link those files into `~/.cursor` and `~/.claude` without replacing the rest of those directories.
+
+Machine-specific overrides can go in untracked files:
+
+- `~/.exports.local`
+- `~/.alias.local`
 
 ## Requirements
 
-- [Alacritty](https://github.com/jwilm/alacritty)
-- [Neovim 0.8+](https://github.com/neovim/neovim/releases/tag/v0.8.1)
-- [packer.nvim](https://github.com/wbthomason/packer.nvim)
-- [Nerd Fonts](https://www.nerdfonts.com/font-downloads)
-- [ripgrep](https://github.com/BurntSushi/ripgrep)
+- macOS
+- Xcode Command Line Tools
+- [Homebrew](https://brew.sh)
+- [GNU Stow](https://www.gnu.org/software/stow/)
+- [Neovim](https://neovim.io)
+- A Nerd Font, currently GoMono Nerd Font
 
-## Luiz's dotfiles
-
-Warning: If you want to give these dotfiles a try, you should first fork this repository, review the code, and remove things you don’t want or need. Don’t blindly use my settings unless you know what that entails. Use at your own risk!
-
-### Git-free install
-
-```
-cd; curl -L https://github.com/lferreira/dotfiles/tarball/master | tar -xzv --strip-components 1 --exclude={README.md,.osx,LICENSE-MIT.txt}
-```
-
-### How to install the environment
-
-```
-make osx/install
-```
-
-### How to isntall password-manager
-
-```
-make osx/install/password-manager
-```
-
-this is not gonna work for you =P but if you want to have
-someting similar I have two private repos:
-
-pwd-store: gpg encrypted structured files related to my credentials
-pwd-key: pgp private/public keys
-
-So basically I store them on my github and I have a shortcut on my terminal to xcopy them when
-it's necessary.
-
-### Add custom commands without creating a new fork
-
-If `~/.extra` exists, it will be sourced along with the other files. You can use this to add a few custom commands without the need to fork this entire repository, or to add commands you don’t want to commit to a public repository.
-
-My `~/.extra` looks something like this:
+## Install
 
 ```bash
-# Git credentials
-# Not in the repository, to prevent people from accidentally committing under my name
-GIT_AUTHOR_NAME="Luiz Ferreira"
-GIT_COMMITTER_NAME="$GIT_AUTHOR_NAME"
-git config --global user.name "$GIT_AUTHOR_NAME"
-GIT_AUTHOR_EMAIL="luizhgferreira@gmail.com"
-GIT_COMMITTER_EMAIL="$GIT_AUTHOR_EMAIL"
-git config --global user.email "$GIT_AUTHOR_EMAIL"
+git clone git@github.com:lferreira/dotfiles.git ~/.dotfiles
+cd ~/.dotfiles
+make install
 ```
 
-You could also use `~/.extra` to override settings, functions and aliases from my dotfiles repository. It’s probably better to [fork this repository](https://github.com/lferreira/dotfiles/fork) instead, though.
+`make install` installs Homebrew packages from the Brewfile, links the Stow packages, and installs Oh My Zsh if needed.
+
+## Update
+
+```bash
+make update
+```
+
+This pulls the repo, restows packages, upgrades Homebrew formulae and casks, and updates Neovim plugins.
+
+New Alacritty and Cursor terminals start a login `/bin/zsh`, which loads `~/.zshenv` and Oh My Zsh from `~/.zshrc`.
+
+A daily update check runs from LaunchAgents and from the first interactive zsh of the day. It reports outdated Homebrew packages and points to `make update`.
+
+## Homebrew
+
+The Brewfile lives at `brewfile/.config/brewfile/Brewfile` and is linked to `~/.config/brewfile/Brewfile`.
+
+It lists taps, requested formulae, and casks. Dependency libraries are left to Homebrew.
+
+```bash
+make brew/install   # install everything in the Brewfile
+make brew/dump      # refresh the Brewfile from this machine
+```
+
+`brew bundle dump` is not used directly, because it records every installed dependency and makes the file hard to review.
+
+## Password store
+
+```bash
+make password-manager
+```
+
+This clones private credential repos and is specific to this setup.
 
 ## Feedback
 
-Suggestions/improvements
-[welcome](https://github.com/lferreira/dotfiles/issues)!
+Suggestions are welcome: [issues](https://github.com/lferreira/dotfiles/issues).

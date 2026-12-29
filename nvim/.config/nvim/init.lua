@@ -1,3 +1,8 @@
+-- packer.nvim still calls vim.tbl_islist, which Neovim 0.13 removed.
+if vim.tbl_islist == nil then
+	vim.tbl_islist = vim.islist
+end
+
 -- Suppress deprecation warnings
 vim.deprecate = function() end
 

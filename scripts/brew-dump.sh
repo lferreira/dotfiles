@@ -14,7 +14,7 @@ tmpfile="$(mktemp)"
 trap 'rm -f "$tmpfile"' EXIT
 
 requested_formulae="$(brew leaves --installed-on-request)"
-installed_casks="$(brew list --cask)"
+installed_casks="$(brew list --cask | sed 's/^docker$/docker-desktop/')"
 installed_taps="$(brew tap | grep -vE '^homebrew/(core|cask|bundle|services)$' || true)"
 existing_casks=""
 if [ -f "$BREWFILE" ]; then

@@ -22,6 +22,10 @@ if ! command -v brew >/dev/null 2>&1; then
 fi
 
 brew update
+
+# Homebrew now refuses third-party formulae until they are trusted.
+brew trust --formula asmvik/formulae/skhd asmvik/formulae/yabai
+
 brew bundle install --file="$BREWFILE"
 brew upgrade
 brew upgrade --cask || true

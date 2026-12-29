@@ -3,6 +3,7 @@
 # Refresh it with: mise run brew:dump
 
 # --- Taps ---
+tap "asmvik/formulae"
 tap "dart-lang/dart"
 tap "telepresenceio/telepresence"
 tap "warrensbox/tap"
@@ -159,7 +160,7 @@ brew "yabai"
 cask "chromium"
 cask "chromium-gost"
 cask "grok-build-app"
-cask "docker"
+cask "docker-desktop"
 cask "flutter"
 cask "font-go-mono-nerd-font"
 cask "gcloud-cli"

@@ -30,7 +30,6 @@ home_target_packages=(
   mise
   nvim
   skhd
-  tmate
   tmux
   yabai
 )
@@ -67,6 +66,22 @@ stow_package() {
 
   stow --restow --target="$target" "$package"
 }
+
+ensure_local_gitconfig() {
+  local package="$1"
+  local filename="$2"
+  local live="$DOTFILES_DIR/$package/$filename"
+  local example="$live.example"
+
+  if [ ! -f "$live" ] && [ -f "$example" ]; then
+    cp "$example" "$live"
+    echo "Created local $package/$filename from the example file."
+  fi
+}
+
+ensure_local_gitconfig gitconfig .gitconfig
+ensure_local_gitconfig gitconfig_personal .gitconfig_personal
+ensure_local_gitconfig gitconfig_work .gitconfig_work
 
 mkdir -p "$HOME/.claude" "$HOME/.cursor/rules" "$HOME/.cursor/skills"
 

@@ -16,4 +16,4 @@ export FZF_DEFAULT_OPTS='
      --color=marker:#a3be8b,spinner:#b48dac,header:#a3be8b'
 
 key=$(fd . ~/.password-store --type f -e gpg | sed -E 's/.*\.password-store\/(.*)\.gpg/\1/g' | fzf)
-pass show -c $key
+pass show -c "$key"

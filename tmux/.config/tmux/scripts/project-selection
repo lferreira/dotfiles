@@ -11,7 +11,11 @@ export FZF_DEFAULT_OPTS='
      --color=fg+:#ECEFF4,bg+:#3B4252,hl+:#81A1C1
      --color=info:#EBCB8B,prompt:#BF616A,pointer:#B48EAD
      --color=marker:#A3BE8C,spinner:#B48EAD,header:#A3BE8C'
-PROJECTS_DIRS="$(cat ~/.config/tmux/projects_dirs)"
+if [ ! -f "$HOME/.config/tmux/projects_dirs" ]; then
+  echo "Create ~/.config/tmux/projects_dirs with one project directory per line." >&2
+  exit 1
+fi
+PROJECTS_DIRS="$(cat "$HOME/.config/tmux/projects_dirs")"
 
 project_folder=$(fd . --type d $( eval echo $PROJECTS_DIRS ) --max-depth 1 | fzf)
 session_name=$(echo "$project_folder" | awk -F "/" '{print $(NF-1)}')

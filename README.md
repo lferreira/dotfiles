@@ -9,8 +9,8 @@ If you want to try these settings, fork the repo first and review the files. Do 
 Each top-level directory is a Stow package:
 
 - Shell: `zshenv`, `zshrc`, `bashrc`, `alias`, `inputrc`
-- Git: `gitconfig`, `gitconfig_personal`, `gitconfig_work`, `gitignore_global`
-- Editors and tools: `nvim`, `cursor`, `claude`, `alacritty`, `tmux`, `tmate`, `launchagents`
+- Git: `gitconfig`, `gitconfig_personal`, `gitconfig_work`, `gitignore_global`. The live Git config files stay local and untracked.
+- Editors and tools: `nvim`, `cursor`, `claude`, `alacritty`, `tmux`, `launchagents`
 - macOS: `karabiner`, `skhd`, `yabai`
 - Packages: `brewfile`, `mise`
 
@@ -28,6 +28,11 @@ Machine-specific overrides can go in untracked files:
 
 - `~/.exports.local`
 - `~/.alias.local`
+- `~/.password-manager.local`
+- `~/.config/tmux/projects_dirs`
+- `~/.gitconfig`
+- `~/.gitconfig_personal`
+- `~/.gitconfig_work`
 
 ## Requirements
 
@@ -79,7 +84,7 @@ The public tasks live in [`mise.toml`](mise.toml):
 | `update` | Pull, restow, upgrade packages, install mise tools, update plugins, and check for leftovers |
 | `sync:ai` | Copy Claude docs and skills into Cursor |
 | `brew:dump` | Refresh the Brewfile from this machine |
-| `password-manager` | Clone the private password store |
+| `password-manager` | Set up the password store from local-only clone URLs |
 
 From the repo, `mise run <task>` is enough. From anywhere else, use `mise -C ~/.dotfiles run <task>`.
 
@@ -98,11 +103,21 @@ mise run brew:dump    # refresh the Brewfile from this machine
 
 ## Password store
 
+Create `~/.password-manager.local` first. Keep that file off git. It should define:
+
+```bash
+PASSWORD_STORE_REPO="<password-store-git-url>"
+PASSWORD_KEYS_REPO="<gpg-keys-git-url>"
+PASSWORD_GPG_IDENTITY="<gpg-key-identity>"
+```
+
+Then run:
+
 ```bash
 mise run password-manager
 ```
 
-This clones private credential repos and is specific to this setup.
+The public script reads those local values, clones the store, and imports the GPG keys.
 
 ## Feedback
 

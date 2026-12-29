@@ -10,6 +10,12 @@ source "$ZSH/oh-my-zsh.sh"
 
 PROMPT='$(kube_ps1)'$PROMPT
 
+if [ -x /opt/homebrew/bin/mise ]; then
+  eval "$(/opt/homebrew/bin/mise activate zsh)"
+elif command -v mise >/dev/null 2>&1; then
+  eval "$(mise activate zsh)"
+fi
+
 [ -f "$HOME/.alias" ] && source "$HOME/.alias"
 
 # Daily update check for Homebrew and Neovim plugins

@@ -8,8 +8,12 @@ original_dir="$(pwd)"
 
 cd "$DOTFILES_DIR"
 git pull --rebase
+if [ -x /opt/homebrew/bin/mise ]; then
+  /opt/homebrew/bin/mise trust "$DOTFILES_DIR/mise.toml" >/dev/null
+fi
 "$SCRIPT_DIR/stow.sh"
 "$SCRIPT_DIR/brew-install.sh"
+"$SCRIPT_DIR/mise-install.sh"
 "$SCRIPT_DIR/nvim-update.sh"
 "$SCRIPT_DIR/update-check.sh" >/dev/null || true
 

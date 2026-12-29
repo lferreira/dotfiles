@@ -27,6 +27,7 @@ home_target_packages=(
   cursor
   karabiner
   launchagents
+  mise
   nvim
   skhd
   tmate
@@ -78,7 +79,7 @@ for package in "${home_target_packages[@]}"; do
 done
 
 if [ "$skipped" -ne 0 ]; then
-  echo "Stow finished with skipped packages. Move the conflicting files aside, then rerun: make stow"
+  echo "Stow finished with skipped packages. Move the conflicting files aside, then rerun: mise run install"
   exit 1
 fi
 

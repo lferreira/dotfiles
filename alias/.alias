@@ -21,7 +21,7 @@ newbrew() {
 
 alias runtest='~/.dotfiles/scripts/select_test_task.sh'
 
-alias dotfiles-update="make -C ~/.dotfiles osx/update"
+alias dotfiles-update="mise -C ~/.dotfiles run update"
 
 # get value from a secret returned by kubectl get secret
 alias getsecret='

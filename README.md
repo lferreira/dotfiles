@@ -1,6 +1,6 @@
 # Luiz's dotfiles
 
-Personal macOS environment, managed with [GNU Stow](https://www.gnu.org/software/stow/) and [Homebrew Bundle](https://github.com/Homebrew/homebrew-bundle).
+Personal macOS environment, managed with [mise](https://mise.jdx.dev), [GNU Stow](https://www.gnu.org/software/stow/), and [Homebrew Bundle](https://github.com/Homebrew/homebrew-bundle).
 
 If you want to try these settings, fork the repo first and review the files. Do not apply them blindly.
 
@@ -12,15 +12,17 @@ Each top-level directory is a Stow package:
 - Git: `gitconfig`, `gitconfig_personal`, `gitconfig_work`, `gitignore_global`
 - Editors and tools: `nvim`, `cursor`, `claude`, `alacritty`, `tmux`, `tmate`, `launchagents`
 - macOS: `karabiner`, `skhd`, `yabai`
-- Packages: `brewfile`
+- Packages: `brewfile`, `mise`
 
 Home files such as `~/.zshrc` are linked from those packages. Config under `~/.config` lives in packages like `nvim/.config/nvim`.
 
-Shell startup is zsh-first. `~/.zshenv` holds PATH and environment, `~/.zshrc` loads Oh My Zsh and aliases, and `~/.bashrc` is only a bash fallback.
+Shell startup is zsh-first. `~/.zshenv` holds PATH and environment, `~/.zshrc` loads Oh My Zsh, mise, and aliases, and `~/.bashrc` is only a bash fallback.
 
-Cursor and Claude share the same engineering rules. Claude keeps the source docs and skills in `claude/.claude`. Cursor gets matching rules in `cursor/.cursor/rules` and skills in `cursor/.cursor/skills`. After editing the Claude copies, run `make sync/ai`.
+Language versions live in [`mise.toml`](mise.toml) and the global [`mise/.config/mise/config.toml`](mise/.config/mise/config.toml). A project `mise.toml` or `.tool-versions` overrides those defaults when you enter that directory. Homebrew still installs apps, casks, and mise itself.
 
-`make install` and `make stow` link those files into `~/.cursor` and `~/.claude` without replacing the rest of those directories.
+Cursor and Claude share the same engineering rules. Claude keeps the source docs and skills in `claude/.claude`. Cursor gets matching rules in `cursor/.cursor/rules` and skills in `cursor/.cursor/skills`. After editing the Claude copies, run `mise run sync:ai`.
+
+`mise run install` and `mise run update` link those files into `~/.cursor` and `~/.claude` without replacing the rest of those directories.
 
 Machine-specific overrides can go in untracked files:
 
@@ -32,31 +34,54 @@ Machine-specific overrides can go in untracked files:
 - macOS
 - Xcode Command Line Tools
 - [Homebrew](https://brew.sh)
+- [mise](https://mise.jdx.dev)
 - [GNU Stow](https://www.gnu.org/software/stow/)
 - [Neovim](https://neovim.io)
 - A Nerd Font, currently GoMono Nerd Font
+
+Homebrew, mise, and Stow are installed by the first-run script if they are missing.
 
 ## Install
 
 ```bash
 git clone git@github.com:lferreira/dotfiles.git ~/.dotfiles
 cd ~/.dotfiles
-make install
+./scripts/install.sh
 ```
 
-`make install` runs `scripts/install.sh`. That installs Homebrew packages from the Brewfile, links the Stow packages, and installs Oh My Zsh if needed.
+Use `./scripts/install.sh` on a new machine, because mise may not be installed yet. That script installs Homebrew packages from the Brewfile, including mise and Stow, links the Stow packages, trusts this repo, installs the pinned mise tools, and installs Oh My Zsh if needed.
+
+After that first run, the same setup is available as:
+
+```bash
+mise run install
+```
 
 ## Update
 
 ```bash
-make update
+mise -C ~/.dotfiles run update
 ```
 
-This runs `scripts/update.sh`, which pulls the repo, restows packages, upgrades Homebrew formulae and casks, and updates Neovim plugins.
+This pulls the repo, restows packages, upgrades Homebrew formulae and casks, installs mise tools, and updates Neovim plugins.
 
 New Alacritty and Cursor terminals start a login `/bin/zsh`, which loads `~/.zshenv` and Oh My Zsh from `~/.zshrc`.
 
-A daily update check runs from LaunchAgents and from the first interactive zsh of the day. It reports outdated Homebrew packages and points to `make update`.
+A daily update check runs from LaunchAgents and from the first interactive zsh of the day. It reports outdated Homebrew packages and points to `mise -C ~/.dotfiles run update`.
+
+## Tasks
+
+The public tasks live in [`mise.toml`](mise.toml):
+
+| Task | What it does |
+| --- | --- |
+| `install` | Full machine setup, including Stow, Homebrew, mise tools, and Neovim plugins |
+| `update` | Pull, restow, upgrade packages, install mise tools, update plugins, and check for leftovers |
+| `sync:ai` | Copy Claude docs and skills into Cursor |
+| `brew:dump` | Refresh the Brewfile from this machine |
+| `password-manager` | Clone the private password store |
+
+From the repo, `mise run <task>` is enough. From anywhere else, use `mise -C ~/.dotfiles run <task>`.
 
 ## Homebrew
 
@@ -65,8 +90,8 @@ The Brewfile lives at `brewfile/.config/brewfile/Brewfile` and is linked to `~/.
 It lists taps, requested formulae, and casks. Dependency libraries are left to Homebrew.
 
 ```bash
-make brew/install   # install everything in the Brewfile
-make brew/dump      # refresh the Brewfile from this machine
+mise run update       # install and upgrade Brewfile packages
+mise run brew:dump    # refresh the Brewfile from this machine
 ```
 
 `brew bundle dump` is not used directly, because it records every installed dependency and makes the file hard to review.
@@ -74,7 +99,7 @@ make brew/dump      # refresh the Brewfile from this machine
 ## Password store
 
 ```bash
-make password-manager
+mise run password-manager
 ```
 
 This clones private credential repos and is specific to this setup.

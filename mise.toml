@@ -1,0 +1,40 @@
+# Repo tasks and the same tool pins used by the global mise config.
+
+[settings]
+task.run_auto_install = false
+
+[task_config]
+dir = "{{config_root}}"
+
+[tools]
+node = "20.17.0"
+go = "1.26.7"
+python = "3.15.3"
+terraform = "1.17.3"
+golangci-lint = "2.14.0"
+mockery = "3.9.2"
+gofumpt = "0.7.0"
+yq = "4.55.1"
+telepresence = "2.35.2"
+
+[tasks.install]
+description = "Install packages, link dotfiles, install mise tools, and set up the machine"
+alias = "i"
+run = "./scripts/install.sh"
+
+[tasks.update]
+description = "Pull the repo, restow, upgrade packages, install mise tools, and update Neovim plugins"
+alias = "u"
+run = "./scripts/update.sh"
+
+[tasks."sync:ai"]
+description = "Copy Claude docs and skills into Cursor"
+run = "./scripts/sync-ai-rules.sh"
+
+[tasks."brew:dump"]
+description = "Refresh the Brewfile from requested Homebrew packages"
+run = "./scripts/brew-dump.sh"
+
+[tasks.password-manager]
+description = "Clone the private password store and import GPG keys"
+run = "./scripts/password-manager.sh"

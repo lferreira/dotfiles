@@ -15,11 +15,15 @@ echo_with_prompt "Installing Luiz's dotfiles from $DOTFILES_DIR"
 if ! xcode-select -p >/dev/null 2>&1; then
   echo_with_prompt "Installing Xcode Command Line Tools"
   xcode-select --install || true
-  echo_with_prompt "Finish the Command Line Tools install, then rerun: make install"
+  echo_with_prompt "Finish the Command Line Tools install, then rerun: mise run install"
   exit 1
 fi
 
 "$SCRIPT_DIR/brew-install.sh"
+
+if [ -x /opt/homebrew/bin/mise ]; then
+  /opt/homebrew/bin/mise trust "$DOTFILES_DIR/mise.toml" >/dev/null
+fi
 
 if ! command -v stow >/dev/null 2>&1; then
   echo_with_prompt "GNU Stow is required. Install it with: brew install stow"
@@ -27,6 +31,9 @@ if ! command -v stow >/dev/null 2>&1; then
 fi
 
 "$SCRIPT_DIR/stow.sh"
+
+echo_with_prompt "Installing mise tools"
+"$SCRIPT_DIR/mise-install.sh"
 
 if [ ! -d "$HOME/.oh-my-zsh" ]; then
   echo_with_prompt "Installing Oh My Zsh"

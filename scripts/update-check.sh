@@ -32,12 +32,12 @@ if command -v brew >/dev/null 2>&1; then
 fi
 
 if command -v nvim >/dev/null 2>&1; then
-  nvim_status="check with make update"
+  nvim_status="check with mise run update"
 fi
 
 date +%s > "$STAMP_FILE"
 
-message="Updates: brew formulae ${brew_outdated}, casks ${cask_outdated}, nvim plugins ${nvim_status}. Run: make -C ~/.dotfiles update"
+message="Updates: brew formulae ${brew_outdated}, casks ${cask_outdated}, nvim plugins ${nvim_status}. Run: mise -C ~/.dotfiles run update"
 
 if [ "$NOTIFY" -eq 1 ]; then
   if [ "$brew_outdated" != "0" ] || [ "$cask_outdated" != "0" ]; then

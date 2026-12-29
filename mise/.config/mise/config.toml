@@ -1,0 +1,16 @@
+# Global tool versions for this machine.
+# Project tasks live in ~/.dotfiles/mise.toml.
+
+[settings]
+task.run_auto_install = false
+
+[tools]
+node = "20.17.0"
+go = "1.26.7"
+python = "3.15.3"
+terraform = "1.17.3"
+golangci-lint = "2.14.0"
+mockery = "3.9.2"
+gofumpt = "0.7.0"
+yq = "4.55.1"
+telepresence = "2.35.2"

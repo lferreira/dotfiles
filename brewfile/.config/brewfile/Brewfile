@@ -1,6 +1,6 @@
 # Homebrew packages for this machine.
 # Keep this file limited to taps, requested formulae, and casks.
-# Refresh it with: make brew/dump
+# Refresh it with: mise run brew:dump
 
 # --- Taps ---
 tap "dart-lang/dart"
@@ -35,7 +35,6 @@ brew "lynx"
 brew "nb"
 brew "rename"
 brew "tree-sitter"
-brew "yq"
 
 # --- Git ---
 brew "bfg"
@@ -51,13 +50,11 @@ brew "erlang"
 brew "go"
 brew "go@1.24"
 brew "mise"
-brew "nvm"
 brew "perl"
 brew "pipx"
 brew "python@3.10"
 brew "ruby"
 brew "virtualenv"
-brew "volta"
 brew "yarn"
 
 # --- Kubernetes, cloud, and infra ---
@@ -75,9 +72,7 @@ brew "podman"
 brew "saml2aws"
 brew "sops"
 brew "tektoncd-cli"
-brew "telepresenceio/telepresence/telepresence-oss"
 brew "temporal"
-brew "tfenv"
 
 # --- Databases ---
 brew "libpq"
@@ -138,7 +133,6 @@ brew "graphviz"
 brew "guile"
 brew "imagemagick"
 brew "itstool"
-brew "mockery"
 brew "msgpack"
 brew "pigz"
 brew "pitchfork"
@@ -172,4 +166,3 @@ cask "gcloud-cli"
 cask "karabiner-elements"
 cask "ngrok"
 cask "shifty"
-cask "tfswitch"

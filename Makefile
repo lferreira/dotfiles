@@ -1,10 +1,10 @@
 .PHONY: install update stow brew brew/install brew/dump brew/upgrade password-manager pre-commit sync/ai update/check nvim/update
 
 install:
-	./install.sh
+	./scripts/install.sh
 
 update:
-	./update.sh
+	./scripts/update.sh
 
 stow:
 	./scripts/stow.sh
@@ -27,7 +27,7 @@ nvim/update:
 	./scripts/nvim-update.sh
 
 password-manager:
-	./install_password_manager.sh
+	./scripts/password-manager.sh
 
 # Backwards-compatible aliases
 osx/install: install

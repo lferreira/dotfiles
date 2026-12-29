@@ -44,7 +44,7 @@ cd ~/.dotfiles
 make install
 ```
 
-`make install` installs Homebrew packages from the Brewfile, links the Stow packages, and installs Oh My Zsh if needed.
+`make install` runs `scripts/install.sh`. That installs Homebrew packages from the Brewfile, links the Stow packages, and installs Oh My Zsh if needed.
 
 ## Update
 
@@ -52,7 +52,7 @@ make install
 make update
 ```
 
-This pulls the repo, restows packages, upgrades Homebrew formulae and casks, and updates Neovim plugins.
+This runs `scripts/update.sh`, which pulls the repo, restows packages, upgrades Homebrew formulae and casks, and updates Neovim plugins.
 
 New Alacritty and Cursor terminals start a login `/bin/zsh`, which loads `~/.zshenv` and Oh My Zsh from `~/.zshrc`.
 

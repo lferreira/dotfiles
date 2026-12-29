@@ -1,35 +1,41 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-DOTFILES_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-cd "$DOTFILES_DIR"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+DOTFILES_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
+export DOTFILES_DIR
 
-. "$DOTFILES_DIR/utils.exclude.sh"
+# shellcheck source=scripts/utils.sh
+. "$SCRIPT_DIR/utils.sh"
+
+cd "$DOTFILES_DIR"
 
 echo_with_prompt "Installing Luiz's dotfiles from $DOTFILES_DIR"
 
 if ! xcode-select -p >/dev/null 2>&1; then
   echo_with_prompt "Installing Xcode Command Line Tools"
   xcode-select --install || true
+  echo_with_prompt "Finish the Command Line Tools install, then rerun: make install"
+  exit 1
 fi
 
-"$DOTFILES_DIR/scripts/brew-install.sh"
+"$SCRIPT_DIR/brew-install.sh"
 
 if ! command -v stow >/dev/null 2>&1; then
   echo_with_prompt "GNU Stow is required. Install it with: brew install stow"
   exit 1
 fi
 
-"$DOTFILES_DIR/scripts/stow.sh"
+"$SCRIPT_DIR/stow.sh"
 
 if [ ! -d "$HOME/.oh-my-zsh" ]; then
   echo_with_prompt "Installing Oh My Zsh"
-  sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)" "" --unattended
+  sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)" "" --unattended --keep-zshrc
 fi
 
 if command -v nvim >/dev/null 2>&1; then
   echo_with_prompt "Installing Neovim plugins"
-  "$DOTFILES_DIR/scripts/nvim-update.sh" || true
+  "$SCRIPT_DIR/nvim-update.sh" || true
 fi
 
 if [ -f "$HOME/Library/LaunchAgents/com.lferreira.dotfiles.update-check.plist" ]; then

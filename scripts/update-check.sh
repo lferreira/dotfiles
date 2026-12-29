@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-DOTFILES_DIR="${DOTFILES_DIR:-$HOME/.dotfiles}"
 STAMP_DIR="${XDG_CACHE_HOME:-$HOME/.cache}/dotfiles"
 STAMP_FILE="$STAMP_DIR/update-check"
 NOTIFY=0

@@ -28,10 +28,26 @@ lualine_theme.command = {
 	},
 }
 
+-- Show the file path from the repository root, so Chart.yaml is not ambiguous.
+local function repo_filepath()
+	local file = vim.api.nvim_buf_get_name(0)
+	if file == "" then
+		return "[No Name]"
+	end
+
+	file = vim.fn.fnamemodify(file, ":p")
+	local root = vim.fs.root(file, ".git")
+	if root ~= nil and file:sub(1, #root) == root then
+		return file:sub(#root + 2)
+	end
+
+	return vim.fn.fnamemodify(file, ":~:.")
+end
+
 -- configure lualine with modified theme
 lualine.setup({
 	sections = {
-		lualine_c = { "filename", require("pomodoro").statusline },
+		lualine_c = { repo_filepath, require("pomodoro").statusline },
 	},
 	options = {
 		theme = lualine_theme,

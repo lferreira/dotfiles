@@ -5,3 +5,6 @@ cursor-bkp/
 karabiner/.config/karabiner/automatic_backups/
 brewfile/.config/brewfile/Brewfile.lock.json
 tmux/.config/tmux/projects_dirs
+gitconfig/.gitconfig
+gitconfig_personal/.gitconfig_personal
+gitconfig_work/.gitconfig_work

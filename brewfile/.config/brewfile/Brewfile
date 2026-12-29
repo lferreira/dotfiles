@@ -153,8 +153,8 @@ brew "xmlto"
 brew "xpdf"
 
 # --- macOS window management ---
-brew "skhd"
-brew "yabai"
+brew "asmvik/formulae/skhd"
+brew "asmvik/formulae/yabai"
 
 # --- Casks ---
 cask "chromium"

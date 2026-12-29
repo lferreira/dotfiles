@@ -68,7 +68,7 @@ emit_group() {
   emit_group "Build tools and libraries used directly" automake berkeley-db jpeg libffi libpthread-stubs libtermkey libvterm ncurses nghttp2 openssl@1.1 pcre protobuf protobuf@21 zlib
   emit_group "Security, network, and reverse engineering" adns betterleaks binutils binwalk cifer dex2jar dns2tcp fcrackzip foremost gnupg gnupg@2.2 hydra john knock openssh pwgen rtk socat sqlmap ssdeep ssh-copy-id tcpflow tcpreplay tcptrace ucspi-tcp vbindiff
   emit_group "Media, docs, and desktop helpers" docutils ffmpeg gnumeric gobject-introspection goose graphviz guile imagemagick itstool msgpack pigz pitchfork pngcheck pv qrencode qt@5 rarian rlwrap screen six speedtest-cli wemux woff2 xclip xmlto xpdf
-  emit_group "macOS window management" skhd yabai
+  emit_group "macOS window management" asmvik/formulae/skhd asmvik/formulae/yabai
 
   if [ -n "$requested_formulae" ]; then
     echo "# --- Other requested formulae ---"

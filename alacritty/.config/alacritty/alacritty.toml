@@ -62,9 +62,9 @@ shape = "Block"
 [env]
 TERM = "xterm-256color"
 
-[terminal.shell]
-program = "/bin/zsh"
-args = ["-l"]
+[shell]
+program = "/opt/homebrew/bin/tmux"
+args = ["new-session"]
 
 [font]
 size = 14.0

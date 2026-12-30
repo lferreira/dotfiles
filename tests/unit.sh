@@ -63,6 +63,7 @@ assert_contains "$alacritty" 'program = "/opt/homebrew/bin/tmux"' "Alacritty sta
 assert_contains "$(cat "$ROOT/nvim/.config/nvim/lua/luiz/core/keymaps.lua")" 'vim.g.mapleader = " "' "leader is Space"
 assert_contains "$(cat "$ROOT/nvim/.config/nvim/lua/luiz/plugins/avante.lua")" 'provider = "cursor"' "Avante uses the Cursor provider"
 assert_contains "$(cat "$ROOT/nvim/.config/nvim/lua/luiz/plugins/mcphub.lua")" 'luiz.mcphub.servers' "MCPHub loads the Cursor and Claude merge"
+assert_contains "$(cat "$ROOT/nvim/.config/nvim/lua/luiz/plugins-setup.lua")" 'tag = "v0.2.2"' "Telescope is pinned to the Treesitter-compatible release"
 
 for script in popup-toggle passelector passgenerator anmerkungen project-selection; do
   assert_executable "$ROOT/tmux/.config/tmux/scripts/$script"

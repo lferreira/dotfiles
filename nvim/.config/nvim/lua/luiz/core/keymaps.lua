@@ -56,3 +56,10 @@ keymap.set("n", "<leader>gs", "<cmd>Telescope git_status<cr>") -- list current c
 
 -- restart lsp server
 keymap.set("n", "<leader>rs", ":LspRestart<CR>") -- mapping to restart lsp if necessary
+
+-- mcp hub
+keymap.set("n", "<leader>mh", ":MCPHub<CR>")
+
+-- avante
+keymap.set({ "n", "v" }, "<leader>aa", ":AvanteAsk<CR>")
+keymap.set("n", "<leader>ac", ":Avante toggle<CR>")

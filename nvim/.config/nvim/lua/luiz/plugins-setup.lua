@@ -122,12 +122,9 @@ return packer.startup(function(use)
 
 	-- treesitter configuration
 	use({
-		-- recommended packer way of installing it is to run this function, copied from documentation
 		"nvim-treesitter/nvim-treesitter",
-		run = function()
-			local ts_update = require("nvim-treesitter.install").update({ with_sync = true })
-			ts_update()
-		end,
+		branch = "main",
+		run = ":TSUpdate",
 	})
 
 	use("nvim-treesitter/nvim-treesitter-context")
@@ -141,6 +138,37 @@ return packer.startup(function(use)
 
 	-- nvim-go
 	use("crispgm/nvim-go")
+
+	-- MCP Hub
+	use({
+		"ravitemer/mcphub.nvim",
+		run = "nvim --headless -u NONE -l bundled_build.lua",
+	})
+
+	-- Avante chat, using the Cursor CLI subscription
+	use("ColinKennedy/mega.logging")
+	use({
+		"ColinKennedy/mega.cmdparse",
+		requires = { "ColinKennedy/mega.logging" },
+	})
+	use({
+		"MeanderingProgrammer/render-markdown.nvim",
+		requires = { "nvim-treesitter/nvim-treesitter" },
+	})
+	use({
+		"avante-corp/avante.nvim",
+		tag = "v0.5.0",
+		requires = {
+			"nvim-lua/plenary.nvim",
+			"MunifTanjim/nui.nvim",
+			"nvim-tree/nvim-web-devicons",
+			"hrsh7th/nvim-cmp",
+			"nvim-telescope/telescope.nvim",
+			"ColinKennedy/mega.cmdparse",
+			"MeanderingProgrammer/render-markdown.nvim",
+			"ravitemer/mcphub.nvim",
+		},
+	})
 
 	-- pomodoro
 	use({ "wthollingsworth/pomodoro.nvim", requires = "MunifTanjim/nui.nvim" })

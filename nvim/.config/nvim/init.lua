@@ -24,6 +24,8 @@ require("luiz.plugins.treesitter")
 require("luiz.plugins.gitsigns")
 require("luiz.plugins.lsp.go")
 require("luiz.plugins.pomodoro")
+require("luiz.plugins.mcphub")
+require("luiz.plugins.avante")
 
 -- Load plugin configurations only after plugins are installed
 -- These will be loaded by the packer_compiled.lua file after PackerSync

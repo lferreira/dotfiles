@@ -24,6 +24,10 @@ Cursor and Claude share the same engineering rules. Claude keeps the source docs
 
 `mise run install` and `mise run update` link those files into `~/.cursor` and `~/.claude` without replacing the rest of those directories.
 
+Neovim MCPHub reads local Cursor MCP servers from `~/.cursor/mcp.json` and, when they exist, Claude MCP servers from `~/.claude.json`, project `.mcp.json`, and Claude Desktop. Those files stay on the machine and are not stored in this repo. Open the hub with `:MCPHub` or `<leader>mh`.
+
+Neovim chat uses the Cursor CLI, so it draws from the same company Cursor subscription as the Cursor app. Sign in once with `agent login`, then open chat with `:Avante toggle` or `<leader>ac`.
+
 Machine-specific overrides can go in untracked files:
 
 - `~/.exports.local`
@@ -85,8 +89,11 @@ The public tasks live in [`mise.toml`](mise.toml):
 | `sync:ai` | Copy Claude docs and skills into Cursor |
 | `brew:dump` | Refresh the Brewfile from this machine |
 | `password-manager` | Set up the password store from local-only clone URLs |
+| `test` | Run unit, integration, and end-to-end tests |
 
 From the repo, `mise run <task>` is enough. From anywhere else, use `mise -C ~/.dotfiles run <task>`.
+
+Run `mise run test` after changing shell, tmux, Neovim, or package config. The suite checks syntax, PATH, popup toggle, MCPHub server merge, and a headless Neovim startup. GitHub Actions runs the same suite on push and pull request.
 
 ## Homebrew
 

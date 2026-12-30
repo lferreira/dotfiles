@@ -5,7 +5,7 @@
 task.run_auto_install = false
 
 [tools]
-node = "20.17.0"
+node = "22.24.0"
 go = "1.26.7"
 python = "3.15.3"
 terraform = "1.17.3"

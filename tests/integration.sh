@@ -28,6 +28,12 @@ bash "$ROOT/tests/ci_stow_test.sh"
 
 nvim --headless -u NONE -l "$ROOT/nvim/.config/nvim/tests/mcphub_servers_integration.lua"
 
+if nvim --headless -u "$ROOT/nvim/.config/nvim/init.lua" -c "luafile $ROOT/nvim/.config/nvim/tests/telescope_preview_integration.lua"; then
+  pass "Telescope preview highlighter works with Treesitter"
+else
+  fail "Telescope preview highlighter failed"
+fi
+
 assert_file "$HOME/.local/share/nvim/site/pack/packer/start/telescope-fzf-native.nvim/build/libfzf.so"
 
 nvim_err="$(mktemp)"

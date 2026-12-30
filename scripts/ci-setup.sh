@@ -23,6 +23,9 @@ fi
 "$ROOT/scripts/ci-prepare-home.sh"
 "$ROOT/scripts/stow.sh"
 
+# shellcheck source=scripts/ci-github-https.sh
+. "$ROOT/scripts/ci-github-https.sh"
+
 if [ ! -d "$HOME/.oh-my-zsh" ]; then
   sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)" "" --unattended --keep-zshrc
 fi

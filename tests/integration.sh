@@ -28,10 +28,20 @@ bash "$ROOT/tests/ci_stow_test.sh"
 
 nvim --headless -u NONE -l "$ROOT/nvim/.config/nvim/tests/mcphub_servers_integration.lua"
 
-if nvim --headless -u "$ROOT/nvim/.config/nvim/init.lua" -c 'lua assert(vim.g.mapleader == " ")' -c qa; then
-  pass "Neovim starts with the repo config"
+assert_file "$HOME/.local/share/nvim/site/pack/packer/start/telescope-fzf-native.nvim/build/libfzf.so"
+
+nvim_err="$(mktemp)"
+if nvim --headless -u "$ROOT/nvim/.config/nvim/init.lua" -c 'lua assert(vim.g.mapleader == " ")' -c qa 2>"$nvim_err"; then
+  if grep -Eq 'E5113|Error in .*init\.lua' "$nvim_err"; then
+    fail "Neovim started with config errors"
+    cat "$nvim_err" >&2
+  else
+    pass "Neovim starts with the repo config"
+  fi
 else
   fail "Neovim failed to start with the repo config"
+  cat "$nvim_err" >&2
 fi
+rm -f "$nvim_err"
 
 finish

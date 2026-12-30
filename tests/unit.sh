@@ -34,7 +34,11 @@ done < <(find "$ROOT/nvim/.config/nvim" -name '*.lua' ! -path '*/plugin/packer_c
 
 assert_file "$ROOT/mise.toml"
 assert_file "$ROOT/.github/workflows/test.yml"
+assert_file "$ROOT/.github/workflows/lint.yml"
+assert_file "$ROOT/.github/workflows/gitleaks.yml"
 assert_contains "$(cat "$ROOT/.github/workflows/test.yml")" "./scripts/test.sh" "pipeline runs the test suite"
+assert_contains "$(cat "$ROOT/.github/workflows/lint.yml")" "JohnnyMorganz/stylua-action@v5" "lint uses the Node 24 StyLua action"
+assert_contains "$(cat "$ROOT/.github/workflows/gitleaks.yml")" "gitleaks/gitleaks-action@v3" "gitleaks uses the Node 24 action"
 assert_contains "$(cat "$ROOT/mise.toml")" '[tasks.test]' "mise.toml defines the test task"
 assert_contains "$(cat "$ROOT/mise.toml")" '[tasks.install]' "mise.toml defines the install task"
 assert_contains "$(cat "$ROOT/mise.toml")" '[tasks.update]' "mise.toml defines the update task"

@@ -20,11 +20,12 @@ if [ ! -e "$HOME/.dotfiles" ]; then
   ln -s "$ROOT" "$HOME/.dotfiles"
 fi
 
+"$ROOT/scripts/ci-prepare-home.sh"
+"$ROOT/scripts/stow.sh"
+
 if [ ! -d "$HOME/.oh-my-zsh" ]; then
   sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)" "" --unattended --keep-zshrc
 fi
-
-"$ROOT/scripts/stow.sh"
 
 echo "Installing Neovim plugins ..."
 nvim --headless -c 'autocmd User PackerComplete quitall' -c 'PackerSync'

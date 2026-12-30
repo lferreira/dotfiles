@@ -7,7 +7,7 @@ task.run_auto_install = false
 dir = "{{config_root}}"
 
 [tools]
-node = "20.17.0"
+node = "22.24.0"
 go = "1.26.7"
 python = "3.15.3"
 terraform = "1.17.3"
@@ -38,3 +38,8 @@ run = "./scripts/brew-dump.sh"
 [tasks.password-manager]
 description = "Clone the private password store and import GPG keys"
 run = "./scripts/password-manager.sh"
+
+[tasks.test]
+description = "Run unit, integration, and end-to-end tests"
+alias = "t"
+run = "./scripts/test.sh"

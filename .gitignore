@@ -1,5 +1,7 @@
 .DS_Store
 **/.DS_Store
+nvim.log
+**/nvim.log
 .tmp-brew/
 cursor-bkp/
 karabiner/.config/karabiner/automatic_backups/

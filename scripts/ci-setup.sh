@@ -14,7 +14,7 @@ if ! command -v brew >/dev/null 2>&1; then
   exit 1
 fi
 
-brew install neovim tmux stow zsh fzf fd
+brew install neovim tmux stow zsh fzf fd tree-sitter-cli
 
 if [ ! -e "$HOME/.dotfiles" ]; then
   ln -s "$ROOT" "$HOME/.dotfiles"
@@ -32,3 +32,20 @@ fi
 
 echo "Installing Neovim plugins ..."
 nvim --headless -c 'autocmd User PackerComplete quitall' -c 'PackerSync'
+
+packer_start="$HOME/.local/share/nvim/site/pack/packer/start"
+fzf_native="$packer_start/telescope-fzf-native.nvim"
+mcphub="$packer_start/mcphub.nvim"
+
+echo "Building telescope-fzf-native ..."
+make -C "$fzf_native"
+if [ ! -f "$fzf_native/build/libfzf.so" ]; then
+  echo "telescope-fzf-native did not build libfzf.so" >&2
+  exit 1
+fi
+
+echo "Building MCPHub bundled binary ..."
+nvim --headless -u NONE -l "$mcphub/bundled_build.lua"
+
+echo "Updating Treesitter parsers ..."
+nvim --headless -c "luafile $ROOT/scripts/nvim-treesitter-update.lua"

@@ -33,6 +33,8 @@ while IFS= read -r lua; do
 done < <(find "$ROOT/nvim/.config/nvim" -name '*.lua' ! -path '*/plugin/packer_compiled.lua' | sort)
 
 assert_file "$ROOT/mise.toml"
+assert_file "$ROOT/.github/workflows/test.yml"
+assert_contains "$(cat "$ROOT/.github/workflows/test.yml")" "./scripts/test.sh" "pipeline runs the test suite"
 assert_contains "$(cat "$ROOT/mise.toml")" '[tasks.test]' "mise.toml defines the test task"
 assert_contains "$(cat "$ROOT/mise.toml")" '[tasks.install]' "mise.toml defines the install task"
 assert_contains "$(cat "$ROOT/mise.toml")" '[tasks.update]' "mise.toml defines the update task"

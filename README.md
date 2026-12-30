@@ -93,7 +93,7 @@ The public tasks live in [`mise.toml`](mise.toml):
 
 From the repo, `mise run <task>` is enough. From anywhere else, use `mise -C ~/.dotfiles run <task>`.
 
-Run `mise run test` after changing shell, tmux, Neovim, or package config. The suite checks syntax, PATH, popup toggle, MCPHub server merge, and a headless Neovim startup.
+Run `mise run test` after changing shell, tmux, Neovim, or package config. The suite checks syntax, PATH, popup toggle, MCPHub server merge, and a headless Neovim startup. GitHub Actions runs the same suite on push and pull request.
 
 ## Homebrew
 

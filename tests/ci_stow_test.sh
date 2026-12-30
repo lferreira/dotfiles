@@ -50,4 +50,18 @@ else
   fail "original runner .bashrc was not kept aside"
 fi
 
+rewritten_url="$(HOME="$fake_home" git ls-remote --get-url https://github.com/ohmyzsh/ohmyzsh.git)"
+assert_eq "$rewritten_url" "git@github.com:ohmyzsh/ohmyzsh.git" "stowed gitconfig rewrites GitHub HTTPS clones to SSH"
+
+if [ -f "$ROOT/scripts/ci-github-https.sh" ]; then
+  # shellcheck source=scripts/ci-github-https.sh
+  . "$ROOT/scripts/ci-github-https.sh"
+  https_url="$(HOME="$fake_home" git ls-remote --get-url https://github.com/ohmyzsh/ohmyzsh.git)"
+  assert_eq "$https_url" "https://github.com/ohmyzsh/ohmyzsh.git" "CI keeps GitHub clones on HTTPS"
+  packer_url="$(HOME="$fake_home" git ls-remote --get-url https://github.com/wbthomason/packer.nvim)"
+  assert_eq "$packer_url" "https://github.com/wbthomason/packer.nvim" "CI keeps Packer clone on HTTPS"
+else
+  fail "missing scripts/ci-github-https.sh"
+fi
+
 finish

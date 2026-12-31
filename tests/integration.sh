@@ -24,6 +24,7 @@ fi
 "$TMUX_BIN" -L "dotfiles-unit-$$" kill-server >/dev/null 2>&1 || true
 
 bash "$ROOT/tmux/tests/popup_toggle_path_test.sh"
+bash "$ROOT/tmux/tests/session_switch_test.sh"
 bash "$ROOT/tests/ci_stow_test.sh"
 
 nvim --headless -u NONE -l "$ROOT/nvim/.config/nvim/tests/mcphub_servers_integration.lua"

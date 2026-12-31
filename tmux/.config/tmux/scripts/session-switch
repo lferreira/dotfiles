@@ -1,0 +1,43 @@
+#!/usr/bin/env bash
+#
+# Switch to a session or window on the real client. From a popup, close the
+# popup and move the parent client instead of opening the target inside it.
+
+set -euo pipefail
+
+target="${1:-}"
+if [ -z "$target" ]; then
+  exit 0
+fi
+
+current_session="$(tmux display-message -p -F '#{session_name}')"
+
+if [[ "$current_session" != *-popup ]]; then
+  tmux switch-client -t "$target"
+  exit 0
+fi
+
+parent_session="${current_session%-popup}"
+parent_client=""
+focused_client=""
+
+while read -r client_name client_session client_flags; do
+  if [ "$client_session" = "$parent_session" ]; then
+    parent_client="$client_name"
+    case "$client_flags" in
+      *focused*) focused_client="$client_name" ;;
+    esac
+  fi
+done < <(tmux list-clients -F '#{client_name} #{client_session} #{client_flags}')
+
+if [ -n "$focused_client" ]; then
+  parent_client="$focused_client"
+fi
+
+if [ -z "$parent_client" ]; then
+  tmux switch-client -t "$target"
+  exit 0
+fi
+
+tmux switch-client -c "$parent_client" -t "$target"
+tmux display-popup -C -c "$parent_client"

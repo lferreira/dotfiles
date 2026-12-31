@@ -56,6 +56,8 @@ assert_contains "$tmux_conf" 'set-environment -g PATH "/opt/homebrew/bin:' "tmux
 assert_contains "$tmux_conf" "bind-key p" "tmux.conf binds popup toggle"
 assert_contains "$tmux_conf" "bind-key P" "tmux.conf binds password popup"
 assert_contains "$tmux_conf" "popup-toggle" "tmux.conf points p at popup-toggle"
+assert_contains "$tmux_conf" "-popup$" "tmux.conf hides popup sessions from choose-tree"
+assert_contains "$tmux_conf" "session-switch" "tmux.conf switches sessions through session-switch"
 
 alacritty="$(cat "$ROOT/alacritty/.config/alacritty/alacritty.toml")"
 assert_contains "$alacritty" 'program = "/opt/homebrew/bin/tmux"' "Alacritty starts tmux"
@@ -65,7 +67,7 @@ assert_contains "$(cat "$ROOT/nvim/.config/nvim/lua/luiz/plugins/avante.lua")" '
 assert_contains "$(cat "$ROOT/nvim/.config/nvim/lua/luiz/plugins/mcphub.lua")" 'luiz.mcphub.servers' "MCPHub loads the Cursor and Claude merge"
 assert_contains "$(cat "$ROOT/nvim/.config/nvim/lua/luiz/plugins-setup.lua")" 'tag = "v0.2.2"' "Telescope is pinned to the Treesitter-compatible release"
 
-for script in popup-toggle passelector passgenerator anmerkungen project-selection; do
+for script in popup-toggle passelector passgenerator anmerkungen project-selection session-switch; do
   assert_executable "$ROOT/tmux/.config/tmux/scripts/$script"
 done
 
